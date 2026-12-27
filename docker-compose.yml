@@ -1,0 +1,61 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: corely-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: corely
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend-py:
+    build:
+      context: ./backend-py
+      dockerfile: Dockerfile
+    container_name: corely-backend-py
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      MONGODB_URL: mongodb://mongodb:27017
+      MONGODB_DB: corely
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  backend-mongoose:
+    build:
+      context: ./backend-mongoose
+      dockerfile: Dockerfile
+    container_name: corely-backend-mongoose
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      MONGODB_URL: mongodb://mongodb:27017/corely
+      PORT: 5000
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  web-react:
+    build:
+      context: ./web-react
+      dockerfile: Dockerfile
+    container_name: corely-web-react
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend-py
+      - backend-mongoose
+
+volumes:
+  mongo_data:

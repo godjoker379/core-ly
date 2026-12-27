@@ -1,0 +1,105 @@
+export const THEMES = {
+  light: {
+    id: 'light',
+    label: 'Paper',
+    swatch: '#F6F4EF',
+    accentDot: '#D99B00',
+    vars: {
+      '--bg': '#f6f4ef',
+      '--sidebar': '#efece4',
+      '--surface': '#ffffff',
+      '--surface-hover': '#f3efe6',
+      '--border': '#e2ddd2',
+      '--text': '#1c1917',
+      '--muted': '#6b645c',
+      '--accent': '#d99b00',
+      '--accent-soft': '#fef3c7',
+      '--accent-text': '#ffffff',
+      '--danger': '#dc2626',
+    },
+  },
+  dark: {
+    id: 'dark',
+    label: 'OLED',
+    swatch: '#0D0D0F',
+    accentDot: '#F5B82E',
+    vars: {
+      '--bg': '#0d0d0f',
+      '--sidebar': '#16161a',
+      '--surface': '#1e1e24',
+      '--surface-hover': '#26262e',
+      '--border': '#2e2e38',
+      '--text': '#f4f4f5',
+      '--muted': '#9ca3af',
+      '--accent': '#f5b82e',
+      '--accent-soft': 'rgba(245, 184, 46, 0.18)',
+      '--accent-text': '#111111',
+      '--danger': '#f87171',
+    },
+  },
+  sepia: {
+    id: 'sepia',
+    label: 'Sepia',
+    swatch: '#F2E7D3',
+    accentDot: '#B45309',
+    vars: {
+      '--bg': '#f2e7d3',
+      '--sidebar': '#e9dbc2',
+      '--surface': '#faf4e8',
+      '--surface-hover': '#efe4cf',
+      '--border': '#d8c7a9',
+      '--text': '#3b2f21',
+      '--muted': '#76614a',
+      '--accent': '#b45309',
+      '--accent-soft': '#fde6c4',
+      '--accent-text': '#ffffff',
+      '--danger': '#b91c1c',
+    },
+  },
+  sage: {
+    id: 'sage',
+    label: 'Sage',
+    swatch: '#EDF3EE',
+    accentDot: '#2E7D5B',
+    vars: {
+      '--bg': '#edf3ee',
+      '--sidebar': '#e1ebe3',
+      '--surface': '#f9fcf9',
+      '--surface-hover': '#e5efe7',
+      '--border': '#cddbce',
+      '--text': '#1a2e22',
+      '--muted': '#55705f',
+      '--accent': '#2e7d5b',
+      '--accent-soft': '#d1fae5',
+      '--accent-text': '#ffffff',
+      '--danger': '#c2410c',
+    },
+  },
+  ocean: {
+    id: 'ocean',
+    label: 'Ocean',
+    swatch: '#EDF2F7',
+    accentDot: '#2563EB',
+    vars: {
+      '--bg': '#edf2f7',
+      '--sidebar': '#e2e9f1',
+      '--surface': '#f8fafc',
+      '--surface-hover': '#e6edf5',
+      '--border': '#cbd5e1',
+      '--text': '#0f172a',
+      '--muted': '#475569',
+      '--accent': '#2563eb',
+      '--accent-soft': '#dbeafe',
+      '--accent-text': '#ffffff',
+      '--danger': '#dc2626',
+    },
+  },
+};
+
+export function applyTheme(themeId) {
+  const theme = THEMES[themeId] || THEMES.light;
+  const root = document.documentElement;
+  Object.entries(theme.vars).forEach(([key, value]) => {
+    root.style.setProperty(key, value);
+  });
+}
