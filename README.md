@@ -1,6 +1,6 @@
-# core-ly — iPhone Notes-Style Todo, Search & Study Focus App
+# core-ly — Todo, Study & Focus App
 
-A full-stack Apple Notes-inspired todo list and study focus timer built with **Python (FastAPI)**, **MongoDB + Mongoose (Node.js/Express)**, **React (Vite + Tailwind CSS)**, **Flutter**, and **Docker Compose**.
+A full-stack Notes-inspired todo list and study focus timer built with **Python (FastAPI)**, **MongoDB + Mongoose (Node.js/Express)**, **React (Vite + Tailwind CSS)**, **Flutter**, and **Docker Compose**.
 
 ## Features
 - **iPhone Notes-style UI** — Warm paper aesthetic, circular interactive checklists, progress bar, pinning, priorities, folders (`Study`, `Personal`, `Work`), and tags.
